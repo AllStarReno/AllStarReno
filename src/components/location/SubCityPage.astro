@@ -19,7 +19,11 @@ import { SITE, BUSINESS } from '../../data/business.mjs';
 import { SUBS, ANGLES, parseSubCity, visitLine, SUB_CITY_NOINDEX } from '../../data/sub-locations.mjs';
 import { THIN_TOWNS } from '../../data/city-pages.mjs';
 import { guidesFor } from '../../data/guide-links.mjs';
-import { subLocal, catKey, townFor } from '../../data/hyperlocal.mjs';
+import { subLocal, catKey, townFor, glanceRows } from '../../data/hyperlocal.mjs';
+import { priceFor, priceLine, offerFor, range, TIER_TEXT } from '../../data/pricing.mjs';
+import { isTop8, srLocal, FACTS, WIT_EXTRA, TOP8 } from '../../data/top-towns.mjs';
+import { subCityHref, hasSubCity } from '../../data/sub-locations.mjs';
+import TownGlance from './TownGlance.astro';
 interface Props { slug: string }
 const { slug } = Astro.props;
 const { sub, city } = parseSubCity(slug);
@@ -38,7 +42,7 @@ const title = [`${sub.name} in ${place} | All-Star Renovations`, `${sub.name} in
 const description = `${sub.name} in ${city.name}, ${city.county} from All-Star Renovations of Conway${miles ? `, about ${miles} miles away` : ''}. Free in-home quote, lifetime product + 5-year workmanship warranty. Call ${BUSINESS.phone}.`;
 const q = `Who offers ${sub.name.toLowerCase()} in ${city.name}, AR?`;
 const a = `All-Star Renovations of Conway, AR provides ${sub.name.toLowerCase()} in ${city.name}, ${city.county}${miles ? `, about ${miles} miles from our office` : ''}. We bring 20 years of experience, have been in business since 2014 and back every job with a lifetime product warranty + 5-year workmanship warranty. Call ${BUSINESS.phone} for a free in-home quote.`;
-const HL = subLocal(sub.slug, city); // hyper-local copy (verified public facts only); null for thin towns
+const HL = sub.slug === 'shower-replacement' ? srLocal(city, townFor(city.slug)?.acs) : subLocal(sub.slug, city); // hyper-local copy (verified public facts only); null for thin towns
 const qa = HL && HL.paras[1] ? `All-Star Renovations of Conway, AR provides ${sub.name.toLowerCase()} in ${city.name}, ${city.county}${miles ? `, about ${miles} miles from our office` : ''}. ${HL.paras[1]} Call ${BUSINESS.phone} for a free in-home quote.` : a;
 const TT = townFor(city.slug);
 const lead = HL && TT ? `${HL.paras[0]} We help ${A.who} across ${city.name}, ${TT.tag}.`
@@ -59,16 +63,35 @@ const townFaq = TT ? (TT.faq[ck] || []).map((f) => ({ q: f.q, a: f.a.replace(/\{
 // Rotate town FAQs and town context by sub-service index so sibling pages in one town don't repeat each other.
 const pick = (arr, n) => (arr && arr.length ? arr[n % arr.length] : null);
 const hubFaq = TT ? (TT.faq.hub || []).map((f) => ({ q: f.q, a: f.a.replace(/\{mi\}/g, String(miles)) })) : [];
+// Top-8 towns (bathroom pages): more town-specific copy and FAQs, fewer shared template blocks.
+const TOP = !!(isTop8(city.slug) && cat.slug === 'bathroom-remodeling' && HL && TT);
+const WX = TOP && sub.slug === 'walk-in-tubs' ? WIT_EXTRA[city.slug] || null : null;
 const faqs = HL ? [
   { q, a: qa },
   HL.faq,
+  ...(WX ? [WX.faq] : []),
   pick(townFaq, HL.i),
+  ...(TOP ? [pick(townFaq, HL.i + 1)] : []),
   pick(hubFaq, HL.i),
-].filter(Boolean) : faqsBase;
+].filter((f, k, arr) => f && arr.findIndex((x) => x && x.q === f.q) === k) : faqsBase;
 const storyMid = TT && TT.story.split('. ').length > 2 ? TT.story.split('. ').slice(1, -1).join('. ') + '.' : null;
-const sents = TT ? TT.story.split('. ').map((t) => t.replace(/\.$/, '') + '.') : [];
+const sents = TT ? TT.story.split(/(?<=[a-z0-9)]{2}\.)\s+(?=[A-Z])/).map((t) => t.replace(/\.$/, '') + '.').map((t, k) => k ? t.replace(/^It /, `${city.name} `) : t) : [];
 const pool = HL && TT ? [TT.homes, sents[0], TT.water, sents.slice(1).join(' ') || null, TT.permit.text].filter(Boolean) : [];
-const extras = pool.length ? pool.map((_, k) => pool[(HL.i + k) % pool.length]).filter((t) => !HL.paras.some((x) => x.replace(/\.$/, '') === t.replace(/\.$/, ''))).slice(0, 2) : [];
+const topPool = TOP ? [...pool, ...(FACTS[city.slug] || []), `Areas we serve in ${city.name}: ${L.areas.join('; ')}.`, `Landmarks around ${city.name}: ${L.landmarks.join('; ')}.`] : pool;
+// Top-8: one paragraph per topic (water, seniors, permits, tornadoes) so facts are not repeated on the page.
+const TOPICS = [/aquifer|Water Works|WaterWorks|Central Arkansas Water|Community Water System|Brewer Lake|hardness|water report/i, /65 or older|senior|Veterans Park|SilverSneakers/i, /permit/i, /tornado/i, /before 1980|predate 1980|median (home|build)/i];
+// Walk-in tub extras (Conway/Cabot) replace the shorter local paragraph on the same topic.
+const hlRest = HL ? (WX ? HL.paras.slice(2).filter((p) => !TOPICS.some((r) => r.test(p) && WX.paras.some((w) => r.test(w)))) : HL.paras.slice(2)) : [];
+const used = new Set(TOP ? hlRest.flatMap((x) => TOPICS.filter((r) => r.test(x))) : []);
+const fresh = (t) => { const ts = TOPICS.filter((r) => r.test(t)); if (ts.some((r) => used.has(r))) return false; ts.forEach((r) => used.add(r)); return true; };
+const rotated = topPool.map((_, k) => topPool[(HL.i + k) % topPool.length]).filter((t) => !HL.paras.some((x) => x.replace(/\.$/, '') === t.replace(/\.$/, '')));
+const extras = topPool.length ? (TOP ? [...(WX ? WX.paras : []), ...rotated].filter(fresh).slice(0, 6) : rotated.slice(0, 2)) : [];
+// Price: approved ranges for our bathroom services, labeled cost-guide averages elsewhere (pricing.mjs).
+const PR = priceFor(sub.slug);
+const priceShort = !PR ? 'Free in-home quote' : PR.kind === 'approved' ? `${range(PR)} · free in-home quote` : `${range(PR)} typical (published averages)`;
+const priceText = !PR ? null : PR.kind === 'approved'
+  ? (PR.tiers ? `${sub.name} in ${city.name} follow the tiers on our Terms page: ${TIER_TEXT}. Your exact price is confirmed in writing at a free in-home quote.` : `${/^[aeiou]/i.test(A.noun) ? 'An' : 'A'} ${A.noun} in ${city.name} typically runs ${range(PR)}${PR.open ? ' (top of range open-ended)' : ''}. Your exact price is confirmed in writing at a free in-home quote.`)
+  : priceLine(PR);
 
 const crumbs = [
   { name: 'Home', url: `${SITE}/` },
@@ -88,18 +111,21 @@ g['@graph'] = g['@graph'].filter((n) => !['FAQPage', 'Service', 'City'].some((t)
 g['@graph'].push({ '@type': 'City', '@id': `${url}#place`, name: place, geo: { '@type': 'GeoCoordinates', ...city.geo }, containedInPlace: { '@type': 'AdministrativeArea', name: `${city.county}, Arkansas` } });
 g['@graph'].push({ '@type': 'Service', '@id': SVC, name: `${sub.name} in ${place}`, serviceType: sub.name, category: cat.name, url, description: a,
   provider: { '@id': `${SITE}/#business` }, areaServed: { '@id': `${url}#place` }, isPartOf: { '@id': `${SITE}/${cat.slug}/${sub.slug}#service` },
+  ...(PR ? { offers: offerFor(PR, { '@id': `${url}#place` }) } : {}),
   termsOfService: `${SITE}/warranty` });
 g['@graph'].push({ '@type': 'FAQPage', '@id': FAQ, url, isPartOf: { '@id': PAGE }, mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/\*/g, '') } })) });
 for (const n of g['@graph']) if (n['@id'] === PAGE) { n.mainEntity = { '@id': SVC }; n.about = { '@id': `${url}#place` }; n.speakable = { '@type': 'SpeakableSpecification', cssSelector: ['h1', '#speakable-summary'] }; }
 
 const here = `/${slug}`;
-const tabs = [{ href: `/${cat.slug}/${city.slug}`, label: `All ${cat.name.replace(' Services', '').toLowerCase()}` }, ...cat.subs.filter((s) => SUBS.some((x) => x.slug === s.slug)).map((s) => ({ href: `/${cat.slug}/${s.slug}/${city.slug}`, label: s.name }))];
-const near = nearestCities(city.slug, 6).filter(okCity).slice(0, 4);
+const tabs = [{ href: `/${cat.slug}/${city.slug}`, label: `All ${cat.name.replace(' Services', '').toLowerCase()}` }, ...cat.subs.filter((s) => SUBS.some((x) => x.slug === s.slug)).map((s) => ({ href: subCityHref(cat.slug, s.slug, city.slug), label: s.name }))];
+const near = nearestCities(city.slug, 19).filter(okCity).filter((c) => hasSubCity(cat.slug, sub.slug, c.slug)).slice(0, 4);
 // Rotate cross-category links per city+sub so inbound links spread evenly across all location pages.
 const _pool = SUBS.filter((s) => s.cat.slug !== cat.slug);
 const _off = [...(city.slug + sub.slug)].reduce((a, ch) => a + ch.charCodeAt(0), 0) % _pool.length;
 const otherCats = [..._pool.slice(_off), ..._pool.slice(0, _off)].slice(0, 4);
-const guides = guidesFor(cat.slug, sub.slug);
+const guides0 = guidesFor(cat.slug, sub.slug);
+const GI = TOP8.indexOf(city.slug);
+const guides = isTop8(city.slug) && cat.slug === 'bathroom-remodeling' && guides0.length > 3 ? [...guides0.slice(GI % guides0.length), ...guides0.slice(0, GI % guides0.length)].slice(0, 3) : guides0;
 const tel = BUSINESS.tel;
 const timeline = /1-2 day/i.test(d.timeline) ? `${d.timeline}*` : d.timeline;
 import Reviews from '../Reviews.astro';
@@ -133,7 +159,7 @@ import Reviews from '../Reviews.astro';
                 <div><dt>Typical timeline</dt><dd>{timeline}{/1-2 day/i.test(d.timeline) && <small style="display:block;opacity:.8">Timing varies by project and is confirmed in your written quote.</small>}</dd></div>
                 <div><dt>Distance</dt><dd>{miles ? `About ${miles} mi from Conway` : 'Home base'}</dd></div>
                 <div><dt>ZIP codes</dt><dd>{ZIP}</dd></div>
-                <div><dt>Pricing</dt><dd class="ok">Free in-home quote</dd></div>
+                <div><dt>Typical price</dt><dd class="ok">{priceShort}</dd></div>
                 <div><dt>Warranty</dt><dd>Lifetime product + 5-yr workmanship</dd></div>
                 <div><dt>Experience</dt><dd class="am">500+ remodels</dd></div>
               </dl>
@@ -153,6 +179,7 @@ import Reviews from '../Reviews.astro';
         <span class="k"><span class="ms" aria-hidden="true">help</span>Quick answer: {sub.name} in {city.name}</span>
         <h2 id="ans-q">{q}</h2>
         <p>{qa}</p>
+        {priceText && <p class="sp-price" style="margin-top:.5rem"><strong>Typical price:</strong> {priceText}</p>}
       </div>
     </section>
 
@@ -160,7 +187,7 @@ import Reviews from '../Reviews.astro';
       <section class="wrap sp-sec" aria-labelledby="loc-h">
         <div class="card lp-local">
           <h2 class="sp-h2" id="loc-h">{HL.h}</h2>
-          {HL.paras.slice(2).map((t) => <p>{t}</p>)}
+          {hlRest.map((t) => <p>{t}</p>)}
           {extras.map((t) => <p>{t}</p>)}
           <p><b>Before your visit:</b> {A.prep} {visitLine(city)} For neighborhoods, landmarks, water and permit details, see the <a href={`/service-areas/${city.slug}`}>{city.name} area guide</a>.</p>
         </div>
@@ -182,6 +209,15 @@ import Reviews from '../Reviews.astro';
 
     <ContactBlock slug={slug} city={city.name} source={`location_page:${slug}`} topic={d.topic} />
 
+    {TOP ? (
+      <section class="wrap sp-sec" aria-labelledby="tf-h">
+        <div class="card lp-local">
+          <h2 class="sp-h2" id="tf-h">{city.name} Facts for Your {sub.name.replace(/s$/, '')} Project</h2>
+          <TownGlance rows={glanceRows(city.slug, city, 'bath')} title={`${city.name} homes at a glance`} id="tg-h" />
+          <p style="margin:.75rem 0 0">What every project includes and how we compare with a typical contractor: <a class="underline underline-offset-2" href={`/${cat.slug}/${sub.slug}`}>{sub.name} in Central Arkansas</a>.</p>
+        </div>
+      </section>
+    ) : (<>
     <section class="wrap sp-sec" aria-labelledby="feat-h">
       <h2 class="sp-h2" id="feat-h">Included With Every {sub.name.replace(/s$/, '')} Project</h2>
       <ul class="sp-feat">{d.features.map((f) => <li class="card"><span class="ms" aria-hidden="true">check_circle</span>{f}</li>)}</ul>
@@ -198,6 +234,7 @@ import Reviews from '../Reviews.astro';
         </div>
       </div>
     </section>
+    </>)}
 
     <section class="wrap sp-sec" aria-labelledby="nap-h">
       <div class="card" itemscope itemtype="https://schema.org/HomeAndConstructionBusiness">
@@ -219,11 +256,11 @@ import Reviews from '../Reviews.astro';
 
     <section class="wrap sp-sec" aria-labelledby="rel-h">
       <h2 class="sp-h2" id="rel-h">More Services in {city.name}</h2>
-      <div class="sp-rel">{otherCats.map((s) => <a href={`/${s.cat.slug}/${s.slug}/${city.slug}`}>{s.name} in {city.name}</a>)}<a href="/financing">Financing</a><a href="/warranty">Warranty</a></div>
+      <div class="sp-rel">{otherCats.map((s) => <a href={subCityHref(s.cat.slug, s.slug, city.slug)}>{s.name} in {city.name}</a>)}<a href="/financing">Financing</a><a href="/warranty">Warranty</a></div>
       {guides.length > 0 && <div class="sp-rel" style="margin-top:.75rem">{guides.map((g) => <a href={g.href}>{g.title}</a>)}</div>}
     </section>
 
-    <Reviews tags={[cat.slug, sub.slug]} city={city.slug} n={2} />
+    <Reviews tags={TOP ? [cat.slug] : [cat.slug, sub.slug]} city={city.slug} n={TOP ? 1 : 2} offset={TOP ? TOP8.indexOf(city.slug) * 2 + 1 : 0} />
     <section class="sec fq-band" aria-labelledby="fq-h" style="background:var(--surface-2,#F4F7FB)">
       <div class="wrap">
         <div class="sec-head"><span class="pill">FAQs</span><h2 id="fq-h">{city.name} {sub.name} FAQs</h2></div>

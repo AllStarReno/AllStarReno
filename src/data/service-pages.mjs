@@ -218,5 +218,29 @@ export const SERVICE_PAGES = {
     compare: cmpBase,
   },
 };
+// Dedicated shower replacement hub (2026-12-15). Intent: replace a worn shower in the same footprint.
+// The walk-in shower page keeps the entry/accessibility intent; the two cross-link.
+SERVICE_PAGES['bathroom-remodeling/shower-replacement'] = {
+  kind: 'sub', cat: 'bathroom-remodeling', short: 'Shower Replacement', badge: 'Bathroom remodeling · Shower replacement',
+  h1: ['Shower Replacement in', 'Central Arkansas'], timeline: 'Most replacements 1-2 days', topic: 'Bathroom',
+  lead: 'Shower replacement swaps a worn, leaking or hard-to-clean shower for a new base, grout-free walls, door and fixtures in the space you already have. All-Star Renovations replaces showers within 50 miles of Conway, AR, and most replacements take 1-2 days (timing varies by project).',
+  q: 'What is shower replacement?',
+  a: 'Shower replacement means taking out a worn, leaking or hard-to-clean shower and installing a new base, grout-free wall panels, door and fixtures in the same footprint. All-Star Renovations replaces showers in Conway and across Central Arkansas for $5,000–$12,500+, and most replacements take 1-2 days once materials arrive (timing varies). If you want an easier low or zero-threshold entry instead, that is a walk-in shower. Call (501) 504-3398.',
+  features: ['New shower base sized to your existing space', 'Grout-free wall panels (All-Star Shower Systems)', 'New door or glass and fixtures, with brands such as Kohler, Moen and Delta available', 'Check of the drain, subfloor and supply lines before the new walls go in', 'Lifetime product warranty on All-Star Shower Systems materials', '5-year workmanship warranty and 100% Customer Guarantee'],
+  sections: [
+    { id: 'sr-vs-wis', h: 'Shower replacement or walk-in shower?', html: '<div class="sp-tbl" tabindex="0" role="region" aria-label="Shower replacement compared with a walk-in shower"><table><thead><tr><th scope="col"></th><th scope="col">Shower replacement</th><th scope="col"><a class="underline underline-offset-2" href="/bathroom-remodeling/walk-in-showers">Walk-in shower</a></th></tr></thead><tbody><tr><th scope="row">Goal</th><td>Replace a worn, leaking or dated shower</td><td>Make the shower easier and safer to step into</td></tr><tr><th scope="row">Layout</th><td>Same footprint and entry</td><td>Low or zero-threshold entry, often a more open layout</td></tr><tr><th scope="row">Best for</th><td>Moldy grout, cracked bases, yellowed surrounds, leaks</td><td>Anyone who struggles with a curb or tub wall, or is planning to age in place</td></tr><tr><th scope="row">Typical time</th><td>Most 1-2 days (timing varies)</td><td>Most 1-2 days (timing varies)</td></tr></tbody></table></div><p style="margin-top:.75rem">Replacing a tub you no longer use? See <a class="underline underline-offset-2" href="/bathroom-remodeling/tub-to-shower-conversions">tub-to-shower conversions</a>. Need curbless entry, seating and grab bars? See <a class="underline underline-offset-2" href="/bathroom-remodeling/aging-in-place-ada">aging-in-place &amp; ADA bathrooms</a>.</p>' },
+    { id: 'sr-signs', h: 'Signs your shower needs replacing', html: '<ul style="margin:0;padding-left:1.25rem;line-height:1.75"><li>Grout lines that stay dark or moldy after cleaning</li><li>A cracked, flexing or stained shower base</li><li>Leaks, soft drywall or loose tile on the wall behind the shower</li><li>A yellowed or peeling fiberglass or acrylic surround</li><li>Fixtures that drip, or a valve that will not hold a steady temperature</li></ul><p style="margin-top:.75rem">We check the drain, subfloor and supply lines at the free in-home quote, and anything we find once the old walls come out goes in writing before work continues.</p>' },
+  ],
+  faq: [
+    { q: 'How long does a shower replacement take?', a: 'Most shower replacements by All-Star Renovations take 1-2 days once materials arrive. Timing varies by project and is confirmed in your written quote.' },
+    { q: 'What is the difference between shower replacement and a walk-in shower?', a: 'Shower replacement keeps your layout and replaces the worn base, walls, door and fixtures. A walk-in shower changes the entry to a low or zero threshold for easier, safer access. Both are installed by our own crew, and most take 1-2 days.' },
+    { q: 'Can you replace my shower without retiling?', a: 'Yes. We use grout-free wall panels from All-Star Shower Systems, so there are no grout lines to scrub or reseal.' },
+    { q: 'Do you replace showers outside Conway?', a: 'Yes. We replace showers within 50 miles of Conway, AR, including Cabot, Maumelle, Sherwood, North Little Rock, Little Rock, Greenbrier and Vilonia.' },
+    { q: 'What warranty comes with a shower replacement?', a: 'A lifetime product warranty on All-Star Shower Systems materials and a 5-year workmanship warranty, plus our 100% Customer Guarantee.' },
+    { q: 'Is financing available for a shower replacement?', a: 'Yes. Financing is available through Acorn Finance, HFS Financial and RenoFi. Rates, terms and approval are set by each lender.' },
+  ],
+  compare: showerCmp,
+};
+SERVICE_PAGES['bathroom-remodeling'].subs = { 'shower-replacement': 'Replace a worn, leaking or dated shower in the same space, most in 1-2 days.', ...SERVICE_PAGES['bathroom-remodeling'].subs };
 export const SERVICE_PAGE_SLUGS = Object.keys(SERVICE_PAGES);
 export const SPEC = { QUOTE, AREA, FIN };

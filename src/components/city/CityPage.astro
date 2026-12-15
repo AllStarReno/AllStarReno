@@ -21,6 +21,8 @@ const { slug } = Astro.props;
 import { NOINDEX_SLUGS, THIN_TOWNS } from '../../data/city-pages.mjs';
 import { townFor, glanceRows, townFaqs, catKey, townSubLine, catFacts, CONWAY_BATH_FAQ } from '../../data/hyperlocal.mjs';
 import TownGlance from '../location/TownGlance.astro';
+import { hasSubCity } from '../../data/sub-locations.mjs';
+import { isTop8, FACTS } from '../../data/top-towns.mjs';
 import { conwayFor } from '../../data/conway-local.mjs';
 const [first, key] = slug.split('/');
 const pages = loadPages();
@@ -44,7 +46,9 @@ const place = city ? `${city.name}, AR` : county ? `${county.name}, AR` : '';
 const miles = city ? city.milesFromHQ : 0;
 const dist = city ? (miles === 0 ? 'Home of our office' : `About ${miles} miles from our Conway office`) : `${countyCities.length} city hub${countyCities.length === 1 ? '' : 's'}`;
 const svcName = cat ? cat.name : 'Bathroom, Kitchen & Handyman Services';
-const subs = cat ? cat.subs.filter((s) => s.slug !== 'full-bathroom-remodel') : [];
+const subs = cat ? cat.subs.filter((s) => s.slug !== 'full-bathroom-remodel' && (!city || hasSubCity(cat.slug, s.slug, city.slug))) : [];
+// Top-8 bathroom pillar pages get extra verified town copy (2026-12-15).
+const TOPB = !!(cat?.slug === 'bathroom-remodeling' && city && isTop8(city.slug) && T);
 const subBlurb = cat ? (SERVICE_PAGES[cat.slug]?.subs || {}) : {};
 const catHref = (c, s) => `/${c}/${s}`;
 const ZIP = city ? city.zips.join(', ') : countyCities.flatMap((c) => c.zips).join(', ');
@@ -132,7 +136,7 @@ g['@graph'].push(areaNode);
 g['@graph'].push({ '@type': 'Service', '@id': SVC, name: `${svcName} in ${place}`, serviceType: cat ? cat.name : CATEGORIES.map((c) => c.name), url,
   description: a, provider: { '@id': `${SITE}/#business` }, areaServed: { '@id': `${url}#place` },
   ...(cat ? { isPartOf: { '@id': `${SITE}/${cat.slug}#service` }, hasOfferCatalog: { '@type': 'OfferCatalog', name: `${cat.name} in ${place}`, itemListElement: subs.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: `${SITE}/${cat.slug}/${s.slug}` } })) } } : {}),
-  ...(CW?.offers ? { offers: CW.offers.map((o) => ({ '@type': 'Offer', name: o.name, priceCurrency: 'USD', priceSpecification: { '@type': 'PriceSpecification', minPrice: o.min, maxPrice: o.max, priceCurrency: 'USD' }, areaServed: { '@id': `${url}#place` } })) } : {}),
+  ...(CW?.offers ? { offers: CW.offers.map((o) => ({ '@type': 'Offer', name: o.name, priceCurrency: 'USD', priceSpecification: { '@type': 'PriceSpecification', minPrice: o.min, ...(o.max ? { maxPrice: o.max } : {}), priceCurrency: 'USD', ...(o.max ? {} : { description: 'Top of range is open-ended ($5,000–$12,500+).' }) }, areaServed: { '@id': `${url}#place` } })) } : {}),
   termsOfService: `${SITE}/warranty` });
 g['@graph'].push({ '@type': 'FAQPage', '@id': FAQ, url, isPartOf: { '@id': PAGE }, mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 for (const n of g['@graph']) if (n['@id'] === PAGE) { n.mainEntity = { '@id': SVC }; n.about = { '@id': `${url}#place` }; n.speakable = { '@type': 'SpeakableSpecification', cssSelector: ['h1', '#speakable-summary'] }; }
@@ -143,6 +147,7 @@ const near = city ? nearestCities(city.slug, 4) : [];
 const nearHref = (c) => cat ? catHref(cat.slug, c.slug) : `/service-areas/${c.slug}`;
 const topic = cat ? (cat.name.startsWith('Handyman') ? 'Home' : cat.name.split(' ')[0]) : undefined;
 import Reviews from '../Reviews.astro';
+import { TOP8 } from '../../data/top-towns.mjs';
 ---
 <Layout page={page} graph={g}>
   <SiteHeader current={cat ? cat.slug : 'service-areas'} />
@@ -207,7 +212,7 @@ import Reviews from '../Reviews.astro';
         {cat ? subs.map((s) => (
           <a class="card" href={`/${cat.slug}/${s.slug}/${city.slug}`}><h3>{s.name} in {city.name}</h3><p>{(T && townSubLine(city.slug, s.slug)) || subBlurb[s.slug] || `${s.name} for ${city.name} homes.`}</p>{s.slug === 'all-star-shower-systems' && <small class="sp-tiers">Premier $5,000–$7,499 · Signature $7,500–$9,999 · Designer $10,000–$12,500+ · Final price confirmed at your free in-home quote.</small>}<span class="go">See {s.name.toLowerCase()} in {city.name} <span class="ms" aria-hidden="true">arrow_forward</span></span></a>
         )) : city ? CATEGORIES.map((c) => (
-          <div class="card"><h3><a href={catHref(c.slug, city.slug)}>{c.name} in {city.name}</a></h3><ul class="sp-svc-links">{c.subs.filter((s) => s.slug !== 'full-bathroom-remodel').map((s) => <li><a href={`/${c.slug}/${s.slug}/${city.slug}`}>{s.name} in {city.name}</a>{s.slug === 'all-star-shower-systems' && <small class="sp-tiers">Premier $5,000–$7,499 · Signature $7,500–$9,999 · Designer $10,000–$12,500+ · Final price confirmed at your free in-home quote.</small>}</li>)}</ul><a class="go" href={catHref(c.slug, city.slug)}>See all {c.name.split(' ')[0].toLowerCase()} services in {city.name} <span class="ms" aria-hidden="true">arrow_forward</span></a></div>
+          <div class="card"><h3><a href={catHref(c.slug, city.slug)}>{c.name} in {city.name}</a></h3><ul class="sp-svc-links">{c.subs.filter((s) => s.slug !== 'full-bathroom-remodel' && hasSubCity(c.slug, s.slug, city.slug)).map((s) => <li><a href={`/${c.slug}/${s.slug}/${city.slug}`}>{s.name} in {city.name}</a>{s.slug === 'all-star-shower-systems' && <small class="sp-tiers">Premier $5,000–$7,499 · Signature $7,500–$9,999 · Designer $10,000–$12,500+ · Final price confirmed at your free in-home quote.</small>}</li>)}</ul><a class="go" href={catHref(c.slug, city.slug)}>See all {c.name.split(' ')[0].toLowerCase()} services in {city.name} <span class="ms" aria-hidden="true">arrow_forward</span></a></div>
         )) : CATEGORIES.map((c) => (
           <a class="card" href={city ? catHref(c.slug, city.slug) : `/${c.slug}`}><h3>{c.name}{city ? ` in ${city.name}` : ''}</h3><p>{c.subs.slice(0, 4).map((s) => s.name).join(' · ')}</p><span class="go">{city ? `See ${c.name.split(' ')[0].toLowerCase()} in ${city.name}` : `Explore ${c.name.toLowerCase()}`} <span class="ms" aria-hidden="true">arrow_forward</span></span></a>
         ))}
@@ -239,6 +244,12 @@ import Reviews from '../Reviews.astro';
           <h2 class="sp-h2" id="loc-h">{T[ck + 'H']}</h2>
           <p>{CF.p}</p>
           {CW?.era && CW.era.map((x) => <p>{x}</p>)}
+          {TOPB && <>
+            {!CW && <p>{T.story}</p>}
+            {T.water && !(FACTS[city.slug] || []).some((f) => /water/i.test(f)) && <p>{T.water}</p>}
+            {(FACTS[city.slug] || []).map((x) => <p>{x}</p>)}
+            <TownGlance rows={glanceRows(city.slug, city, 'bath')} title={`${city.name} homes at a glance`} id="bgl-h" />
+          </>}
           <p>{T.permit.text} Details: <a href={T.permit.url} rel="noopener" target="_blank">{T.permit.office}</a>.</p>
           <p class="hl-src" style="font-size:.85rem;color:var(--muted)">Housing figures: U.S. Census Bureau, American Community Survey 2020–2024 5-year estimates.</p>
           <p style="margin:1rem 0 0">Neighborhoods, landmarks, water and directions: <a href={`/service-areas/${city.slug}`}>{city.name} area guide</a>.
@@ -364,7 +375,7 @@ import Reviews from '../Reviews.astro';
       </div>
     </section>
 
-    {!county && <Reviews tags={cat ? [cat.slug] : ["bathroom-remodeling", "handyman-services"]} city={city ? city.slug : null} n={cat ? 3 : 2} title={city ? `What customers say about our work near ${city.name}` : undefined} />}
+    {!county && <Reviews tags={cat ? [cat.slug] : ["bathroom-remodeling", "handyman-services"]} city={city ? city.slug : null} n={TOPB ? 2 : cat ? 3 : 2} offset={TOPB ? TOP8.indexOf(city.slug) * 3 + 1 : 0} title={city ? `What customers say about our work near ${city.name}` : undefined} />}
     <section class="sec fq-band" aria-labelledby="fq-h" style="background:var(--surface-2,#F4F7FB)">
       <div class="wrap">
         <div class="sec-head"><span class="pill">FAQs</span><h2 id="fq-h">{city ? city.name : place.replace(/, AR$/, '')}{cat ? ` ${cat.name.split(' ')[0]}` : ''} FAQs</h2></div>

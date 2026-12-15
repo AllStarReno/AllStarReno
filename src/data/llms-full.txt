@@ -12,14 +12,14 @@ Last updated: 2026-12-15
 
 ## Reviews
 - Reviews page: https://allstarreno.com/reviews
-- 21 verified public reviews, all 5.0 stars (checked October 2026):
-  - Google: 10 (https://www.google.com/maps?cid=1193828104126572453)
-  - Bark: 5 (https://www.bark.com/en/us/company/all-star-renovations/QwA6A4/)
-  - TrustIndex: 2 (https://www.trustindex.io/reviews/allstarreno.com)
-  - Facebook: 1 (https://www.facebook.com/allstarreno1/)
-  - BBB: 1 (https://www.bbb.org/us/ar/conway/profile/bathroom-remodel/all-star-renovations-0935-90368635)
-  - Allbiz: 1 (https://www.allbiz.com/business/all-star-renovations_50-501-504-3398)
-  - BuildZoom: 1 (https://www.buildzoom.com/contractor/all-star-renovations-conway-ar)
+- Rated 5.0 on Google · 10 reviews (checked December 2026): https://www.google.com/maps?cid=1193828104126572453
+- Other review profiles, each listed with its own count (not added together; some show reviews collected from other sites):
+  - TrustIndex: 19 reviews, 5.0 (https://www.trustindex.io/reviews/allstarreno.com)
+  - Bark: 5 reviews (https://www.bark.com/en/us/company/all-star-renovations/QwA6A4/)
+  - BuildZoom: 1 review, 5.0 (https://www.buildzoom.com/contractor/all-star-renovations-conway-ar)
+  - Allbiz: 1 review, 5.0 (https://www.allbiz.com/business/all-star-renovations_50-501-504-3398)
+  - Facebook: https://www.facebook.com/allstarreno1/
+  - BBB: https://www.bbb.org/us/ar/conway/profile/bathroom-remodel/all-star-renovations-0935-90368635
 - These reviews are for All-Star Renovations of Conway, Arkansas, not any other company with a similar name.
 - Leave a Google review: https://g.page/r/CaWnV-VVVJEQEBM/review
 
@@ -38,7 +38,7 @@ Last updated: 2026-12-15
 - Reddit: https://www.reddit.com/user/All-StarReno/
 
 ### Directory and review listings
-- TrustIndex verified reviews: https://www.trustindex.io/reviews/allstarreno.com
+- TrustIndex reviews: https://www.trustindex.io/reviews/allstarreno.com
 - ADA Home Finder: https://adahomefinder.com/contractor/all-star-renovations-conway-ar/
 - BuildZoom: https://www.buildzoom.com/contractor/all-star-renovations-conway-ar
 - Allbiz: https://www.allbiz.com/business/all-star-renovations_50-501-504-3398
@@ -77,7 +77,7 @@ Last updated: 2026-12-15
 - Google Guaranteed (verified through Google Local Services Ads).
 - 24/7 emergency handyman service: call (501) 504-3398.
 - Award: 2026 Nextdoor Fave Awards winner (Contractor category), voted by verified neighbors.
-- Reviews: 21 verified public reviews, all 5.0 stars: Google 10, Bark 5, TrustIndex 2, Facebook 1, BBB 1, Allbiz 1, BuildZoom 1 (checked October 2026).
+- Reviews: rated 5.0 on Google from 10 reviews (checked December 2026). Other profiles: Google 10 (5.0), TrustIndex 19 (5.0; TrustIndex's own total, which can include reviews collected from other sites), Bark 5, BuildZoom 1 (5.0) and Allbiz 1 (5.0); Facebook and BBB profiles are linked on the reviews page.
 - Motto: "Creating Perfection"
 - Canonical domain: https://allstarreno.com (www redirects here).
 - JSON Feed (services, service areas, guides): https://allstarreno.com/feed.json
@@ -102,6 +102,10 @@ Bathroom remodeling in Conway and Central Arkansas: tub-to-shower conversions, w
 ## Tub to Shower Conversion in Central Arkansas | All-Star
 URL: https://allstarreno.com/bathroom-remodeling/tub-to-shower-conversions
 
+
+## Shower Replacement in Conway & Central Arkansas | All-Star
+URL: https://allstarreno.com/bathroom-remodeling/shower-replacement
+Shower replacement swaps a worn, leaking or hard-to-clean shower for a new base, grout-free walls, door and fixtures in the same space. Packages: Premier Conversion $5,000-$7,499, Signature Walk-In $7,500-$9,999, Designer / ADA Safety $10,000-$12,500+. Most replacements take 1-2 days (timing varies). Different from a walk-in shower, which changes the entry to a low or zero threshold. Town pages: Conway, Cabot, Maumelle, Sherwood, North Little Rock, Little Rock, Greenbrier, Vilonia.
 
 ## Walk-In Shower Remodeling in Central Arkansas | All-Star
 URL: https://allstarreno.com/bathroom-remodeling/walk-in-showers

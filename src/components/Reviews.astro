@@ -4,9 +4,11 @@
 // copy the embed code from the Trustindex dashboard (Widgets > Get code) and add it here, lazy-loaded.
 import { reviewsFor } from '../data/reviews.mjs';
 import { BUSINESS } from '../data/business.mjs';
-interface Props { tags?: string[]; city?: string | null; n?: number; title?: string }
-const { tags = [], city = null, n = 3, title: t0 } = Astro.props;
-const list = reviewsFor({ tags, city, n });
+interface Props { tags?: string[]; city?: string | null; n?: number; title?: string; offset?: number }
+const { tags = [], city = null, n = 3, title: t0, offset = 0 } = Astro.props;
+// offset rotates which matching reviews show, so town pages don't all repeat the same quotes.
+const all = reviewsFor({ tags, city, n: offset ? 99 : n });
+const list = offset ? [...all.slice(offset % all.length), ...all.slice(0, offset % all.length)].slice(0, n) : all;
 // Only use a town-specific heading when a quoted review actually mentions that town.
 const local = !!city && list.some((r) => r.cities.includes(city));
 const title = t0 && (!city || local) ? t0 : 'What our customers say';

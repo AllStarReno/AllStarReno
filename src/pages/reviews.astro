@@ -12,13 +12,13 @@ import { loadPages } from '../lib/legacy.mjs';
 import { buildGraph } from '../lib/schema.mjs';
 import { SITE, BUSINESS } from '../data/business.mjs';
 import { REVIEWS } from '../data/reviews.mjs';
-import { REVIEW_TOTAL, REVIEW_CHECKED, REVIEW_PLATFORMS, REVIEW_FAQS, GOOGLE_REVIEW_LINK } from '../data/review-summary.mjs';
+import { GOOGLE_COUNT, GOOGLE_RATING, REVIEW_CHECKED, REVIEW_PLATFORMS, REVIEW_FAQS, GOOGLE_REVIEW_LINK } from '../data/review-summary.mjs';
 
 const legacy = loadPages().find((p) => p.slug === 'warranty');
 const URL = `${SITE}/reviews`;
 const page = { ...legacy, slug: 'reviews', url: URL, file: 'src/pages/reviews.astro', body: 'id="main"', jsonld: [], hasBreadcrumb: true, indexable: true,
   title: 'Customer Reviews in Conway, AR | All-Star Renovations',
-  description: 'All-Star Renovations of Conway, AR has 21 verified public reviews, all 5.0 stars, on Google, Bark, TrustIndex, Facebook, BBB, Allbiz and BuildZoom.',
+  description: 'All-Star Renovations of Conway, AR is rated 5.0 on Google from 10 reviews. Read our reviews on Google, TrustIndex, Bark, BuildZoom, Allbiz, Facebook and BBB.',
   assets: legacy.assets.filter((a) => !/<script/i.test(a)) };
 const graph = buildGraph(page);
 for (const n of graph['@graph']) if (n['@id'] === `${URL}#webpage`) Object.assign(n, { '@type': ['WebPage', 'FAQPage'],
@@ -41,7 +41,8 @@ const names = list.slice(0, -1).join(', ') + ' and ' + list.at(-1);
         <section class="ans" id="speakable-summary" data-quick-answer aria-labelledby="ans-q">
           <span class="k">Quick answer</span>
           <h2 id="ans-q">How well reviewed is All-Star Renovations?</h2>
-          <p>All-Star Renovations of Conway, Arkansas has {REVIEW_TOTAL} verified public reviews, and every one is 5.0 stars. They are on {names} (checked {REVIEW_CHECKED}).</p>
+          <p><strong>Rated {GOOGLE_RATING} on Google · {GOOGLE_COUNT} reviews.</strong> <a class="underline underline-offset-2" href={BUSINESS.gbp} target="_blank" rel="noopener">Read our Google reviews<span class="sr-only"> (opens in new tab)</span></a> (checked {REVIEW_CHECKED}).</p>
+          <p>You can also read reviews of All-Star Renovations of Conway, Arkansas on {names}. Each platform is listed below with the count it shows.</p>
           <p>Google Guaranteed, veteran-owned, licensed and insured.</p>
         </section>
       </div>
@@ -49,14 +50,13 @@ const names = list.slice(0, -1).join(', ') + ' and ' + list.at(-1);
 
     <section class="sec" aria-labelledby="pl-h">
       <div class="wrap">
-        <div class="sec-head"><h2 id="pl-h">Reviews by platform</h2><p>Each count links to the original public profile so you can read the reviews yourself.</p></div>
+        <div class="sec-head"><h2 id="pl-h">Reviews by platform</h2><p>Each platform links to the original public profile. Some sites show reviews collected from other platforms, so we list each count separately and do not add them together.</p></div>
         <table class="rvt">
-          <caption class="sr-only">Verified public reviews by platform, checked {REVIEW_CHECKED}</caption>
+          <caption class="sr-only">Public review profiles by platform, checked {REVIEW_CHECKED}</caption>
           <thead><tr><th scope="col">Platform</th><th scope="col">Reviews</th><th scope="col">Rating</th></tr></thead>
           <tbody>
-            {REVIEW_PLATFORMS.map((p) => <tr><th scope="row"><a href={p.url} target="_blank" rel="noopener">{p.name}<span class="sr-only"> (opens in new tab)</span></a>{p.note && <small> ({p.note})</small>}</th><td>{p.count}</td><td>5.0</td></tr>)}
+            {REVIEW_PLATFORMS.map((p) => <tr><th scope="row"><a href={p.url} target="_blank" rel="noopener">{p.name}<span class="sr-only"> (opens in new tab)</span></a>{p.note && <small> ({p.note})</small>}</th><td>{p.count ?? 'See profile'}</td><td>{p.rating ?? 'See profile'}</td></tr>)}
           </tbody>
-          <tfoot><tr><th scope="row">Total</th><td>{REVIEW_TOTAL}</td><td>5.0</td></tr></tfoot>
         </table>
       </div>
     </section>
@@ -80,7 +80,7 @@ const names = list.slice(0, -1).join(', ') + ' and ' + list.at(-1);
       <div class="wrap rvn">
         <h2 id="hw-h">How we count and verify reviews</h2>
         <ul>
-          <li>We count only reviews that anyone can read on a public page, and we checked each platform in {REVIEW_CHECKED}.</li>
+          <li>We list only counts that anyone can see on a public page, and we checked each platform in {REVIEW_CHECKED}. Where we could not confirm a count, we show the link only.</li>
           <li>Reviews that one site copies from another are not counted twice. We do not quote reviews from anyone who shares the owner’s family name.</li>
           <li>Quotes are never edited. They are shown exactly as written, with the reviewer’s first name and last initial.</li>
           <li>Ratings are shown as plain text here. To see the stars, open each platform’s page.</li>
@@ -93,7 +93,7 @@ const names = list.slice(0, -1).join(', ') + ' and ' + list.at(-1);
         <h2 id="lr-h">Worked with us? Leave a review</h2>
         <p>Google reviews help Central Arkansas neighbors find a contractor they can trust. It takes about a minute.</p>
         <div class="ctas"><a class="btn btn-amber" href={GOOGLE_REVIEW_LINK} target="_blank" rel="noopener">Leave a Google review<span class="sr-only"> (opens in new tab)</span></a></div>
-        <p class="rvs">You can also review us on <a href="https://www.facebook.com/allstarreno1/" target="_blank" rel="noopener">Facebook</a>, <a href={REVIEW_PLATFORMS[4].url} target="_blank" rel="noopener">BBB</a> or <a href={REVIEW_PLATFORMS[1].url} target="_blank" rel="noopener">Bark</a>.</p>
+        <p class="rvs">You can also review us on <a href="https://www.facebook.com/allstarreno1/" target="_blank" rel="noopener">Facebook</a>, <a href={REVIEW_PLATFORMS.find((p) => p.name === 'BBB').url} target="_blank" rel="noopener">BBB</a> or <a href={REVIEW_PLATFORMS.find((p) => p.name === 'Bark').url} target="_blank" rel="noopener">Bark</a>.</p>
       </div>
     </section>
 

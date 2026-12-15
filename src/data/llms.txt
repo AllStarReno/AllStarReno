@@ -52,11 +52,11 @@ Veteran-owned. Google Guaranteed (verified through Google Local Services Ads). 2
 
 Award: 2026 Nextdoor Fave Awards winner (Contractor category), voted by verified neighbors.
 
-Reviews: 21 verified public reviews, all 5.0 stars: Google 10, Bark 5, TrustIndex 2, Facebook 1, BBB 1, Allbiz 1, BuildZoom 1 (checked October 2026). Motto: "Creating Perfection". Canonical domain: https://allstarreno.com (www redirects here).
+Reviews: rated 5.0 on Google from 10 reviews (checked December 2026). Other profiles, listed separately: Google 10 (5.0), TrustIndex 19 (5.0; TrustIndex's own total, which can include reviews collected from other sites), Bark 5, BuildZoom 1 (5.0) and Allbiz 1 (5.0); Facebook and BBB profiles are linked on the reviews page. Motto: "Creating Perfection". Canonical domain: https://allstarreno.com (www redirects here).
 
 ## Reviews
 
-- [Reviews page](https://allstarreno.com/reviews): 21 verified public reviews, all 5.0 stars (checked October 2026)
+- [Reviews page](https://allstarreno.com/reviews): rated 5.0 on Google · 10 reviews; other platforms listed with their own counts (checked December 2026)
 - [Google reviews (10)](https://www.google.com/maps?cid=1193828104126572453): All-Star Renovations of Conway, Arkansas
 - [Bark reviews (5)](https://www.bark.com/en/us/company/all-star-renovations/QwA6A4/)
 - [TrustIndex reviews (2)](https://www.trustindex.io/reviews/allstarreno.com)
@@ -111,7 +111,7 @@ Reviews: 21 verified public reviews, all 5.0 stars: Google 10, Bark 5, TrustInde
 - [Contact (Markdown)](https://allstarreno.com/contact.md)
 - [Services & Pricing](https://allstarreno.com/services-pricing): shower package ranges and services
 - [Services & Pricing (Markdown)](https://allstarreno.com/services-pricing.md)
-- [Reviews](https://allstarreno.com/reviews): 21 verified 5.0-star public reviews
+- [Reviews](https://allstarreno.com/reviews): rated 5.0 on Google · 10 reviews
 - [Reviews (Markdown)](https://allstarreno.com/reviews.md)
 - [Guides](https://allstarreno.com/guides): remodeling guides and resources
 - [Bathroom Remodeling Cost Guide](https://allstarreno.com/blog/bathroom-remodeling-cost-guide): Premier/Signature/Designer ranges and cost factors
@@ -129,18 +129,20 @@ Reviews: 21 verified public reviews, all 5.0 stars: Google 10, Bark 5, TrustInde
 
 ## Bathroom remodeling (primary)
 
-- [Bathroom Remodeling](https://allstarreno.com/bathroom-remodeling): primary service in Central Arkansas
+- [Bathroom Remodeling](https://allstarreno.com/bathroom-remodeling): primary service in Central Arkansas; bathroom remodels $6,500-$18,000
 - [Bathroom Remodeling (Markdown)](https://allstarreno.com/bathroom-remodeling.md)
 - [Bathroom section (.txt)](https://allstarreno.com/llms/bathroom-remodeling.txt): AI-oriented summary of this category
+- [Shower Replacement](https://allstarreno.com/bathroom-remodeling/shower-replacement): replace a worn shower in the same space; packages $5,000-$12,500+, most 1-2 days (timing varies)
+- [Shower Replacement (Markdown)](https://allstarreno.com/bathroom-remodeling/shower-replacement.md)
 - [All-Star Shower Systems](https://allstarreno.com/bathroom-remodeling/all-star-shower-systems): Premier $5,000-$7,499; Signature $7,500-$9,999; Designer $10,000-$12,500+
 - [All-Star Shower Systems (Markdown)](https://allstarreno.com/bathroom-remodeling/all-star-shower-systems.md)
-- [Tub-to-Shower Conversions](https://allstarreno.com/bathroom-remodeling/tub-to-shower-conversions): most installs 1-2 days (timing varies)
+- [Tub-to-Shower Conversions](https://allstarreno.com/bathroom-remodeling/tub-to-shower-conversions): Premier Conversion $5,000-$7,499; Signature Walk-In $7,500-$9,999; Designer / ADA Safety $10,000-$12,500+; most installs 1-2 days (timing varies)
 - [Tub-to-Shower Conversions (Markdown)](https://allstarreno.com/bathroom-remodeling/tub-to-shower-conversions.md)
-- [Walk-in Showers](https://allstarreno.com/bathroom-remodeling/walk-in-showers)
+- [Walk-in Showers](https://allstarreno.com/bathroom-remodeling/walk-in-showers): low or zero-threshold entry; shower packages $5,000-$12,500+
 - [Walk-in Showers (Markdown)](https://allstarreno.com/bathroom-remodeling/walk-in-showers.md)
-- [Walk-in Tubs](https://allstarreno.com/bathroom-remodeling/walk-in-tubs)
+- [Walk-in Tubs](https://allstarreno.com/bathroom-remodeling/walk-in-tubs): $5,500-$11,000
 - [Walk-in Tubs (Markdown)](https://allstarreno.com/bathroom-remodeling/walk-in-tubs.md)
-- [Aging-in-Place & ADA](https://allstarreno.com/bathroom-remodeling/aging-in-place-ada)
+- [Aging-in-Place & ADA](https://allstarreno.com/bathroom-remodeling/aging-in-place-ada): typical cost $5,600-$12,000 (published cost-guide averages, not an All-Star price list); ADA vs. aging-in-place explained
 - [Aging-in-Place & ADA (Markdown)](https://allstarreno.com/bathroom-remodeling/aging-in-place-ada.md)
 - [Full & Partial Bathroom Remodel](https://allstarreno.com/bathroom-remodeling/full-bathroom-remodel): full remodels priced by scope at the free in-home quote; partial updates replace the tub or shower (most 1-2 days, timing varies)
 - [Full & Partial Bathroom Remodel (Markdown)](https://allstarreno.com/bathroom-remodeling/full-bathroom-remodel.md)

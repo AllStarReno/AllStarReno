@@ -4,7 +4,7 @@ import { CATEGORIES } from '../data/services.mjs';
 import { CITIES } from '../data/cities.mjs';
 import { THIN_TOWNS } from '../data/city-pages.mjs';
 import { COUNTIES } from '../data/service-areas-content.mjs';
-import { SUBS } from '../data/sub-locations.mjs';
+import { SUBS, hasSubCity } from '../data/sub-locations.mjs';
 const SITE = 'https://allstarreno.com';
 const docs = JSON.parse(fs.readFileSync('src/data/docs-pages.json', 'utf8'));
 export function docsSection() {
@@ -23,7 +23,7 @@ export function locationsSection({ full = false } = {}) {
     'Towns:'];
   for (const c of cities) {
     lines.push(`  - [${c.name}, AR](${SITE}/service-areas/${c.slug}) (${c.county}): ${CATEGORIES.map((k) => `[${k.name}](${SITE}/${k.slug}/${c.slug})`).join(', ')}`);
-    if (full) lines.push(`    - ${SUBS.map((s) => `[${s.name}](${SITE}/${s.cat.slug}/${s.slug}/${c.slug})`).join(', ')}`);
+    if (full) lines.push(`    - ${SUBS.filter((s) => hasSubCity(s.cat.slug, s.slug, c.slug)).map((s) => `[${s.name}](${SITE}/${s.cat.slug}/${s.slug}/${c.slug})`).join(', ')}`);
   }
   lines.push('County hubs:');
   for (const c of COUNTIES) lines.push(`- [${c.name}](${SITE}/service-areas/${c.slug}): ${c.cities || 'Central Arkansas'}`);

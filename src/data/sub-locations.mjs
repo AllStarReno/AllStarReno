@@ -4,10 +4,16 @@
 import { CATEGORIES } from './services.mjs';
 import { CITIES } from './cities.mjs';
 import { THIN_TOWNS } from './city-pages.mjs';
+import { TOP8 } from './top-towns.mjs';
+// Shower replacement town pages exist only for the top-8 towns (2026-12-15); other towns link to the hub.
 
 // Sub-services with a hub page (full-bathroom-remodel is covered by /bathroom-remodeling/<city>).
 export const SUBS = CATEGORIES.flatMap((c) => c.subs.filter((s) => s.slug !== 'full-bathroom-remodel').map((s) => ({ ...s, cat: c })));
-export const SUB_CITY_SLUGS = SUBS.flatMap((s) => CITIES.map((c) => `${s.cat.slug}/${s.slug}/${c.slug}`));
+export const SUB_CITY_SLUGS = SUBS.flatMap((s) => CITIES.filter((c) => s.slug !== 'shower-replacement' || TOP8.includes(c.slug)).map((c) => `${s.cat.slug}/${s.slug}/${c.slug}`));
+const SUB_CITY_SET = new Set(SUB_CITY_SLUGS);
+export const hasSubCity = (catSlug, subSlug, citySlug) => SUB_CITY_SET.has(`${catSlug}/${subSlug}/${citySlug}`);
+// Town page if it exists, else the sub-service hub.
+export const subCityHref = (catSlug, subSlug, citySlug) => hasSubCity(catSlug, subSlug, citySlug) ? `/${catSlug}/${subSlug}/${citySlug}` : `/${catSlug}/${subSlug}`;
 export const SUB_CITY_NOINDEX = new Set(SUBS.flatMap((s) => THIN_TOWNS.map((t) => `${s.cat.slug}/${s.slug}/${t}`)));
 export const parseSubCity = (slug) => { const [c, s, t] = slug.split('/'); const sub = SUBS.find((x) => x.cat.slug === c && x.slug === s); const city = CITIES.find((x) => x.slug === t); return sub && city ? { sub, city } : null; };
 
@@ -20,6 +26,10 @@ export const visitLine = (city) => { const b = band(city.milesFromHQ); return b 
 
 // Per sub-service: who it fits, a local-fit sentence built from the city's housing notes, prep tips and FAQ angles.
 export const ANGLES = {
+  'shower-replacement': { noun: 'shower replacement', who: 'homeowners with a worn, leaking or hard-to-clean shower they want replaced in the same space',
+    fit: (c, L) => `${L.housing.split('. ')[0]}. Many ${c.name} showers are original to the house and ready for a like-for-like replacement.`,
+    prep: 'Clear the bathroom counters and floor, note any leaks or soft spots around the old shower, and plan on using another shower for the install days.',
+    faq: (c) => ({ q: `Shower replacement or walk-in shower: which do I need in ${c.name}?`, a: `Shower replacement keeps your layout and swaps the worn base, walls, door and fixtures. A walk-in shower changes the entry to a low or zero threshold for easier access. We walk through both at the free in-home quote in ${c.name}.` }) },
   'all-star-shower-systems': { noun: 'All-Star Shower System', who: 'homeowners who want a grout-free, easy-clean shower installed by our own crew',
     fit: (c, L) => `In ${c.name}, we often install All-Star Shower Systems where an old tub or tiled stall has worn out. ${L.housing.split('. ')[0]}.`,
     prep: 'Clear the bathroom counters and floor, and plan on using another shower for the install days.',

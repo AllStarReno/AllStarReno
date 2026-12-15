@@ -18,9 +18,14 @@ import { CATEGORIES } from '../../data/services.mjs';
 import { CITIES } from '../../data/cities.mjs';
 import { SITE, BUSINESS } from '../../data/business.mjs';
 import { guidesFor } from '../../data/guide-links.mjs';
+import { COST, ADA_SECTIONS, ADA_FAQ } from '../../data/cost-blocks.mjs';
+import { PRICES, offerFor, range, TIER_TEXT } from '../../data/pricing.mjs';
+import { hasSubCity } from '../../data/sub-locations.mjs';
 interface Props { slug: string }
 const { slug } = Astro.props;
-const d = SERVICE_PAGES[slug];
+const d0 = SERVICE_PAGES[slug];
+const d = slug === 'bathroom-remodeling/aging-in-place-ada' ? { ...d0, sections: [...(d0.sections || []), ...ADA_SECTIONS], extraFaq: [...(d0.extraFaq || []), ...ADA_FAQ], faqMax: 11 } : d0;
+const cost = COST[slug] || null;
 const legacy = loadPages().find((p) => p.slug === slug);
 const cat = CATEGORIES.find((c) => c.slug === d.cat);
 const isCat = d.kind === 'category';
@@ -29,13 +34,20 @@ const url = `${SITE}/${slug}`;
 // FAQ: existing page FAQs (legacy JSON-LD) + any extra, de-duplicated by question.
 const legacyFaq = legacy.jsonld.flatMap((n) => (n['@graph'] || [n])).filter((n) => [].concat(n['@type']).includes('FAQPage'))
   .flatMap((n) => n.mainEntity || []).map((q) => ({ q: q.name, a: q.acceptedAnswer?.text || '' }));
-const faqs = [{ q: d.q, a: d.a }, ...(d.faq || legacyFaq), ...(d.extraFaq || [])].filter((f, i, arr) => f.a && arr.findIndex((g) => g.q.toLowerCase() === f.q.toLowerCase()) === i).slice(0, d.faq ? 10 : 8);
+const faqs = [{ q: d.q, a: d.a }, ...(d.faq || legacyFaq), ...(d.extraFaq || [])].filter((f, i, arr) => f.a && arr.findIndex((g) => g.q.toLowerCase() === f.q.toLowerCase()) === i).slice(0, d.faqMax || (d.faq ? 10 : 8));
 // Hero photo: first real photo on the original page, if any.
 const img = (legacy.body.slice(legacy.body.indexOf('<main')).match(/<img\b[^>]*src="(\/assets\/img\/[^"]+)"[^>]*>/) || [])[1];
 const imgAlt = img ? ((legacy.body.match(new RegExp(`<img\\b[^>]*src="${img.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*>`)) || [''])[0].match(/alt="([^"]*)"/) || [])[1] || `${subName} in Conway, AR by All-Star Renovations` : '';
 const webp = img && /\.(jpe?g|png)$/.test(img) ? img.replace(/\.(jpe?g|png)$/, '.webp') : null;
 // City links: bathroom -> city hubs; kitchen/handyman -> /<category>/<city>.
-const cityHref = (c) => (isCat || slug.endsWith('/full-bathroom-remodel')) ? `/${d.cat}/${c.slug}` : `/${slug}/${c.slug}`;
+const cityHref = (c) => (isCat || slug.endsWith('/full-bathroom-remodel') || !hasSubCity(d.cat, slug.split('/').pop(), c.slug)) ? `/${d.cat}/${c.slug}` : `/${slug}/${c.slug}`;
+// Price data for the Service schema and spec card (approved prices; labeled averages elsewhere).
+const pkey = isCat ? d.cat : slug.split('/').pop();
+const priceKeys = d.cat === 'kitchen-remodeling' && isCat ? ['cabinet-refacing', 'cabinet-renovations', 'countertop-replacement', 'backsplash-installation']
+  : slug === 'bathroom-remodeling' ? ['bathroom-remodeling', 'shower-replacement', 'tub-to-shower-conversions', 'walk-in-tubs'] : [pkey];
+const offers = priceKeys.map((k) => offerFor(PRICES[k])).filter(Boolean);
+const P = PRICES[pkey];
+const specPrice = !P ? SPEC.QUOTE : P.kind === 'approved' ? `${slug === 'bathroom-remodeling' ? 'Remodels ' : ''}${range(P)} · free in-home quote` : `${range(P)} typical (published averages) · free in-home quote`;
 const subsOf = cat.subs;
 const guides = guidesFor(d.cat, isCat ? null : slug.split('/').pop());
 const related = isCat ? [] : subsOf.filter((s) => !slug.endsWith('/' + s.slug));
@@ -49,6 +61,7 @@ g['@graph'].push({ '@type': 'Service', '@id': SVC, name: isCat ? cat.name : subN
     ...CITIES.map((c) => ({ '@type': 'City', name: `${c.name}, AR`, url: `${SITE}${cityHref(c)}` }))],
   ...(isCat ? { hasOfferCatalog: { '@type': 'OfferCatalog', name: cat.name, itemListElement: subsOf.filter((s) => d.subs?.[s.slug]).map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: `${SITE}/${cat.slug}/${s.slug}` } })) } }
     : { isPartOf: { '@id': `${SITE}/${cat.slug}#service` }, category: cat.name }),
+  ...(offers.length ? { offers: offers.length === 1 ? offers[0] : offers } : {}),
   termsOfService: `${SITE}/warranty` });
 g['@graph'].push({ '@type': 'FAQPage', '@id': FAQ, url, isPartOf: { '@id': PAGE }, mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 for (const n of g['@graph']) if (n['@id'] === PAGE) { n.mainEntity = { '@id': SVC }; n.speakable = { '@type': 'SpeakableSpecification', cssSelector: ['h1', '#speakable-summary'] }; }
@@ -95,7 +108,7 @@ const learnLinks = LEARN[slug] || [];
             <div class="sp-spec-b">
               <h2 id="spec-h"><span class="ms" aria-hidden="true" data-i="military_tech"></span>Service Summary &amp; Specs</h2>
               <dl>
-                <div><dt>Pricing</dt><dd class="ok">{SPEC.QUOTE}</dd></div>
+                <div><dt>Pricing</dt><dd class="ok">{specPrice}</dd></div>
                 <div><dt>Install timeline</dt><dd>{d.timeline}{/1-2 day/i.test(d.timeline) && <small style="display:block;opacity:.8">Timing varies by project and is confirmed in your written quote.</small>}</dd></div>
                 <div><dt>Category</dt><dd>{cat.name}</dd></div>
                 <div><dt>Financing</dt><dd class="am">{SPEC.FIN}</dd></div>
@@ -122,6 +135,15 @@ const learnLinks = LEARN[slug] || [];
         </p>
       )}
     </section>
+
+    {cost && (
+      <section class="wrap sp-sec" aria-labelledby="cost-h" id="cost">
+        <div class="card lp-local">
+          <h2 class="sp-h2" id="cost-h" style="margin:0 0 .6rem">{cost.h}</h2>
+          <Fragment set:html={cost.html} />
+        </div>
+      </section>
+    )}
 
     <ProjectPhotos slug={slug} />
 
