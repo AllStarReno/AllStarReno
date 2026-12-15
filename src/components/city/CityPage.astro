@@ -304,6 +304,14 @@ import Reviews from '../Reviews.astro';
         </div>
       </section>
     )}
+    {CW?.compareHtml && (
+      <section class="wrap sp-sec" aria-labelledby="cmp-h">
+        <div class="card lp-local">
+          <h2 class="sp-h2" id="cmp-h" style="margin:0 0 .6rem">{CW.compareH}</h2>
+          <Fragment set:html={CW.compareHtml} />
+        </div>
+      </section>
+    )}
     {CW ? (
       <section class="wrap sp-sec" aria-labelledby="how-h">
         <h2 class="sp-h2" id="how-h">{CW.stepsH}</h2>
