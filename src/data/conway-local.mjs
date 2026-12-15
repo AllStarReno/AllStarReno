@@ -20,6 +20,16 @@ export const CONWAY = {
       + `<tr><th scope="row">Bathroom remodel</th><td>The wet area plus the flooring, vanity, fixtures and lighting in your scope</td><td>$6,500–$18,000</td><td>Set in your written quote</td></tr>`
       + `</tbody></table></div>`
       + `<p>These ranges are estimates, not a quote. In Conway the price usually moves with four things: the tub or shower being replaced, what turns up behind the old walls (older supply lines or a soft subfloor are more likely in the roughly 19% of Conway homes built before 1980), any plumbing that has to move, and the finish level you choose. Your final price is confirmed in writing at the free in-home quote. Financing is available through Acorn Finance, HFS Financial and RenoFi. More detail: <a style="text-decoration:underline;text-underline-offset:2px" href="/blog/bathroom-remodeling-cost-guide">bathroom remodeling cost guide</a> and <a style="text-decoration:underline;text-underline-offset:2px" href="/services-pricing">pricing &amp; shower packages</a>.</p>`,
+    compareH: 'Local Conway remodeler or national installer?',
+    compareHtml: `<p>Some national remodeling brands advertise in Conway but answer calls through an out-of-state call center or an (855) number, and may send a franchise or subcontracted crew. All-Star Renovations is a veteran-owned company at 11 Arnett Lane in Conway, in business here since 2014. You call a local office at ${P}, and our in-house crew of certified pros does the work. Whoever you hire, ask who will be in your home, who you call afterward, and whether the price is in writing.</p>`
+      + `<div class="sp-tbl" tabindex="0" role="region" aria-label="Local Conway remodeler compared with a national installer"><table><thead><tr><th scope="col">What to compare</th><th scope="col">All-Star Renovations, Conway, AR</th><th scope="col">National installer (general)</th></tr></thead><tbody>`
+      + `<tr><th scope="row">Who answers the phone</th><td>Our Conway office, ${P}</td><td>Often an out-of-state call center or (855) number</td></tr>`
+      + `<tr><th scope="row">Who does the work</th><td>In-house crew of certified pros; licensed, insured and workers’ comp covered</td><td>May be a franchise or subcontracted crew</td></tr>`
+      + `<tr><th scope="row">Where they are</th><td>11 Arnett Lane, Conway, AR 72032; 500+ remodels, 20 years of experience</td><td>Ask for a local office address</td></tr>`
+      + `<tr><th scope="row">Quote and price</th><td>Free in-home quote; scope and price confirmed in writing</td><td>Ask for the full price in writing</td></tr>`
+      + `<tr><th scope="row">Warranty</th><td>5-year warranty and 100% Customer Guarantee</td><td>Compare the terms in writing</td></tr>`
+      + `</tbody></table></div>`
+      + `<p>Typical Conway prices: bathroom remodels $6,500–$18,000, shower packages $5,000–$12,500+ and walk-in tubs $5,500–$11,000. Most shower replacements and conversions take 1-2 days. Financing is available through Acorn Finance, HFS Financial and RenoFi.</p>`,
     stepsH: 'Bathroom remodel timeline in Conway, step by step',
     steps: [
       ['Call or request a quote.', `Call ${P} or use the form, and tell us about the bathroom and who uses it.`],
@@ -42,6 +52,7 @@ export const CONWAY = {
     ],
     faq: [
       { q: 'How much does a walk-in tub cost in Conway, AR?', a: `All-Star Renovations walk-in tub installations in Conway typically run $5,500–$11,000, depending on the tub, your plumbing and how much of the surround needs rebuilding. We check your water heater at the free in-home quote. Call ${P}.` },
+      { q: 'Should I hire a local Conway remodeler or a national installer?', a: `Either can do the job, so compare who answers the phone, who does the work and what is in writing. National installers may use an out-of-state call center or (855) number and a franchise or subcontracted crew. All-Star Renovations is veteran-owned and Conway-based since 2014 at 11 Arnett Lane, with an in-house crew of certified pros, 500+ remodels and a 5-year warranty plus 100% Customer Guarantee. Your scope and price are confirmed in writing at a free in-home quote. Call ${P}.` },
       { q: 'Is this the All-Star Renovations in Conway, Arkansas?', a: `Yes. All-Star Renovations of Conway, Arkansas is at 11 Arnett Ln, Conway, AR 72032, phone ${P}. We are a locally owned company serving Central Arkansas and are not affiliated with any other All-Star Renovations outside of Central Arkansas.` },
     ],
   },
