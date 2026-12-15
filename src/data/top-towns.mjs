@@ -46,12 +46,12 @@ export const FACTS = {
 
 // Shower replacement: one authored sentence per top-8 town (verified facts only).
 export const SR_OWN = {
-  conway: 'With a median build year of 1998, many Conway showers are original fiberglass or tile stalls from the 1990s and 2000s subdivisions on the west and south sides, the kind of worn shower a 1-2 day replacement is built for.',
+  conway: 'Conway’s median home was built in 1998, so the shower in a typical Conway house has more than 25 years of daily use, the kind of worn shower a 1-2 day replacement is built for.',
   cabot: 'About half of Cabot’s homes were built in 2000 or later (median 2000), so many showers in the subdivisions along Highway 89 and Highway 5 are now more than 20 years old.',
   maumelle: 'Maumelle’s first homes went up in the 1970s and about half its housing dates from 2000 or later, so showers here range from 1970s and 1980s originals to stalls installed in the 2000s.',
-  sherwood: 'Sherwood’s median home was built in 1986 and about 38% of homes predate 1980, so many showers in Sherwood Forest and North Hills are original to the house.',
-  'north-little-rock': 'In a city where the median home dates to 1975, a North Little Rock shower replacement often starts with checking the drain and supply lines behind decades-old tile in Park Hill or Lakewood.',
-  'little-rock': 'In the Heights and Hillcrest, where many houses date from the 1920s–1940s, a Little Rock shower replacement often fits a new base and grout-free walls into an older, smaller alcove.',
+  sherwood: 'Sherwood’s median home was built in 1986 and about 38% of homes predate 1980, so in older Sherwood Forest and North Hills houses we check the drain and supply lines before the new shower goes in.',
+  'north-little-rock': 'In a city where the median home dates to 1975, a North Little Rock shower replacement in Park Hill or Lakewood often starts with checking the drain and supply lines.',
+  'little-rock': 'In the Heights and Hillcrest, where many houses date from the 1920s–1940s, we measure the existing alcove and check the plumbing before choosing a base and wall panels for a Little Rock shower replacement.',
   greenbrier: 'Most Greenbrier showers are in homes built since 2000 (median 2003), so a replacement here is usually about swapping a worn stall from the 2000s rather than fixing old plumbing.',
   vilonia: 'Vilonia mixes homes rebuilt after the 2014 tornado with older houses on rural acreage toward Mount Vernon, so a shower replacement here can mean either upgrading a newer stall or replacing an original one.',
 };
