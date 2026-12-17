@@ -4,6 +4,7 @@
 export const OTHER = 'Other / Not sure';
 export const CATEGORIES = [
   { slug: 'bathroom-remodeling', name: 'Bathroom Remodeling', subs: [
+    { slug: 'shower-replacement', name: 'Shower Replacement' },
     { slug: 'all-star-shower-systems', name: 'All-Star Shower Systems' },
     { slug: 'walk-in-showers', name: 'Walk-In Showers' },
     { slug: 'tub-to-shower-conversions', name: 'Tub-to-Shower Conversions' },

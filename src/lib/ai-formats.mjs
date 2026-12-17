@@ -3,7 +3,8 @@
 // No new claims. Never show a license number. No "20+ 5-star reviews". No "we handle all permits".
 import { BUSINESS, SITE } from '../data/business.mjs';
 import { CATEGORIES } from '../data/services.mjs';
-import { REVIEW_TOTAL, REVIEW_CHECKED, REVIEW_PLATFORMS } from '../data/review-summary.mjs';
+import { GOOGLE_COUNT, GOOGLE_RATING, REVIEW_CHECKED, REVIEW_PLATFORMS } from '../data/review-summary.mjs';
+const platLine = (p) => p.count != null ? `${p.name} ${p.count}${p.rating ? ` (${p.rating})` : ''}` : `${p.name} (profile linked)`;
 
 export const UPDATED = '2026-11-05';
 
@@ -95,7 +96,7 @@ What credentials apply? Licensed, insured and workers' comp covered. Google Guar
 
 ## Reviews
 
-${REVIEW_TOTAL} verified public reviews, all 5.0 stars (checked ${REVIEW_CHECKED}): ${REVIEW_PLATFORMS.map((p) => `${p.name} ${p.count}`).join(', ')}.
+Rated ${GOOGLE_RATING} on Google · ${GOOGLE_COUNT} reviews (checked ${REVIEW_CHECKED}). Other profiles, listed separately (some show reviews collected from other sites): ${REVIEW_PLATFORMS.slice(1).map(platLine).join(', ')}.
 
 ## Links
 
@@ -179,13 +180,13 @@ Estimated ranges; final price confirmed at your free in-home quote. Full bathroo
   {
     slug: 'reviews',
     title: 'Reviews | All-Star Renovations Conway AR',
-    description: `${REVIEW_TOTAL} verified public reviews, all 5.0 stars, for All-Star Renovations of Conway, Arkansas.`,
+    description: `All-Star Renovations of Conway, Arkansas is rated ${GOOGLE_RATING} on Google from ${GOOGLE_COUNT} reviews.`,
     crumbs: ['Home', 'Reviews'],
     body: `# Reviews
 
-How many reviews does All-Star Renovations have? ${REVIEW_TOTAL} verified public reviews, all 5.0 stars (checked ${REVIEW_CHECKED}).
+What is All-Star Renovations' Google rating? ${GOOGLE_RATING} on Google from ${GOOGLE_COUNT} reviews (checked ${REVIEW_CHECKED}).
 
-${REVIEW_PLATFORMS.map((p) => `- [${p.name} (${p.count})](${p.url})`).join('\n')}
+${REVIEW_PLATFORMS.map((p) => `- [${p.count != null ? `${p.name} (${p.count})` : p.name}](${p.url})`).join('\n')}
 
 These reviews are for All-Star Renovations of Conway, Arkansas, not any other company with a similar name.
 
