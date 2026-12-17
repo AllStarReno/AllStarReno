@@ -133,7 +133,6 @@ Reviews: rated 5.0 on Google from 10 reviews (checked December 2026). Other prof
 - [Bathroom Remodeling (Markdown)](https://allstarreno.com/bathroom-remodeling.md)
 - [Bathroom section (.txt)](https://allstarreno.com/llms/bathroom-remodeling.txt): AI-oriented summary of this category
 - [Shower Replacement](https://allstarreno.com/bathroom-remodeling/shower-replacement): replace a worn shower in the same space; packages $5,000-$12,500+, most 1-2 days (timing varies)
-- [Shower Replacement (Markdown)](https://allstarreno.com/bathroom-remodeling/shower-replacement.md)
 - [All-Star Shower Systems](https://allstarreno.com/bathroom-remodeling/all-star-shower-systems): Premier $5,000-$7,499; Signature $7,500-$9,999; Designer $10,000-$12,500+
 - [All-Star Shower Systems (Markdown)](https://allstarreno.com/bathroom-remodeling/all-star-shower-systems.md)
 - [Tub-to-Shower Conversions](https://allstarreno.com/bathroom-remodeling/tub-to-shower-conversions): Premier Conversion $5,000-$7,499; Signature Walk-In $7,500-$9,999; Designer / ADA Safety $10,000-$12,500+; most installs 1-2 days (timing varies)
